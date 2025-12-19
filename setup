@@ -1,0 +1,63 @@
+Install Samba Server In ubuntu
+============================
+
+PART 1: INSTALLATION
+	
+	a. To install Samba, we run:
+		>> sudo apt update
+		>> sudo apt install samba
+		
+	b. We can check if the installation was successful by running:
+		>> whereis samba
+		
+		The following should be its output:
+			samba: /usr/sbin/samba /usr/lib/samba /etc/samba /usr/share/samba /usr/share/man/man7/samba.7.gz /usr/share/man/man8/samba.8.gz
+
+
+PART 2: CONFIGURE SAMBA
+	
+	a. Now that Samba is installed, we need to create a directory for it to share:
+		>> mkdir -p  /var/www/sambashare/
+		
+		The command above creates a new folder sambashare in our home directory which we will share later.
+	
+	
+	b. The configuration file for Samba is located at /etc/samba/smb.conf. To add the new directory as a share, we edit the file by running:
+	
+		>> sudo nano /etc/samba/smb.conf
+		
+	c. At the bottom of the file, add the following lines:
+
+		[sambashare]
+			comment = Samba on Ubuntu
+			path = /var/www/sambashare
+			read only = no
+			browsable = yes
+			
+	d. Now that we have our new share configured, save it and restart Samba for it to take effect:
+		>> sudo service smbd restart
+
+	
+	e. Update the firewall rules to allow Samba traffic: (optional)
+	
+		>> sudo ufw allow samba
+
+
+PART 3: SETTING UP USER ACCOUNTS AND CONNECTING TO SHARE
+
+	a. Since Samba doesn’t use the system account password, we need to set up a Samba password for our user account:
+		
+		>> sudo smbpasswd -a testuser
+		
+		pass: admin123
+
+=============== 
+BROWSE:
+	a. windows
+		On Windows, open up File Manager and edit the file path to:
+		
+		>>	\\ip-address\sambashare
+
+	b. linux:
+		smb://server-address/share-name
+		
